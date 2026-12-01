@@ -1,4 +1,4 @@
-import React from 'react';
+ import React from 'react';
 import Magnetic from './Magnetic.tsx';
 import Terminal from './Terminal.tsx';
 import { motion } from 'framer-motion';
@@ -107,17 +107,11 @@ const Hero: React.FC<HeroProps> = ({ basics }) => {
                 </motion.div>
             </div>
 
-            <div className="float hero-image-container" style={{
-                flex: '0 0 400px',
-                height: '400px',
-                position: 'relative',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center'
-            }}>
-                <div className="glass" style={{
+            <div className="float hero-image-container">
+                <div className="glass hero-image-frame" style={{
                     width: '100%',
                     height: '100%',
+                    padding: 0,
                     borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%',
                     overflow: 'hidden',
                     border: '4px solid var(--primary)',
@@ -127,7 +121,7 @@ const Hero: React.FC<HeroProps> = ({ basics }) => {
                     <img
                         src="/profile.jpeg"
                         alt={basics?.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+                        style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
                         onError={(e) => {
                             (e.target as HTMLImageElement).src = 'https://via.placeholder.com/400?text=Your+Photo';
                         }}
@@ -137,7 +131,8 @@ const Hero: React.FC<HeroProps> = ({ basics }) => {
                 <div style={{
                     position: 'absolute', top: '-10%', right: '-10%',
                     width: '100px', height: '100px', borderRadius: '50%',
-                    background: 'var(--secondary)', filter: 'blur(50px)', opacity: 0.5
+                    background: 'var(--secondary)', filter: 'blur(50px)', opacity: 0.5,
+                    pointerEvents: 'none'
                 }}></div>
             </div>
 

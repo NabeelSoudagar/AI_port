@@ -159,6 +159,35 @@ h3 {
   transform: translateY(0);
 }
 
+.hero-image-container {
+  flex: 0 0 auto;
+  width: 400px;
+  height: 400px;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glass.hero-image-frame {
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tablet / Small Desktop Responsive Sizing */
+@media (max-width: 1024px) {
+  .hero-container {
+    gap: 2.5rem !important;
+  }
+
+  .hero-image-container {
+    width: clamp(260px, 34vw, 360px);
+    height: clamp(260px, 34vw, 360px);
+  }
+}
+
 /* Base Responsive Typography and Spacing */
 @media (max-width: 768px) {
   section {
@@ -188,16 +217,16 @@ h3 {
   .hero-container {
     flex-direction: column !important;
     text-align: center !important;
-    padding-top: 2rem !important;
+    padding: 2rem 0 !important;
+    gap: 2.5rem !important;
   }
 
   .hero-image-container {
-    flex: 0 0 min(70vw, 300px) !important;
-    width: min(70vw, 300px) !important;
-    height: min(70vw, 300px) !important;
+    flex: 0 0 auto !important;
+    width: clamp(220px, 60vw, 300px) !important;
+    height: clamp(220px, 60vw, 300px) !important;
     aspect-ratio: 1 / 1;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+    margin: 0.5rem auto 1rem;
   }
 
   .hero-buttons {
@@ -254,6 +283,11 @@ h3 {
 
   h2 {
     font-size: 1.5rem !important;
+  }
+
+  .hero-image-container {
+    width: clamp(180px, 62vw, 240px) !important;
+    height: clamp(180px, 62vw, 240px) !important;
   }
 }
 
